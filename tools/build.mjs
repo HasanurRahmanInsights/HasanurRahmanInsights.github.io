@@ -25,8 +25,8 @@ if (!SITE) throw new Error("canonical link not found in index.html");
 
 // shared helpers (norm, imgSrc, ...) are evaluated from articles.js so there is only one copy of the rules
 const shared = {};
-new Function("shared", articlesJs + "\n;shared.norm = norm; shared.imgSrc = imgSrc;")(shared);
-const { norm, imgSrc } = shared;
+new Function("shared", articlesJs + "\n;shared.norm = norm; shared.imgSrc = imgSrc; shared.shareImg = shareImg;")(shared);
+const { norm, imgSrc, shareImg } = shared;
 
 const BASE = process.env.FIRESTORE_BASE || "https://firestore.googleapis.com";
 const NAME = "Hasanur Rahman";
@@ -78,7 +78,7 @@ function articlePage(a) {
   const url = `${SITE}/articles/${encodeURIComponent(a.id)}/`;
   const title = `${a.title} | ${NAME}`;
   const desc = clip(a.summary || a.subtitle || a.title, 200);
-  const image = a.image ? abs(imgSrc(a.image)) : `${SITE}/og.jpg`;
+  const image = a.image ? abs(shareImg(a.image)) : `${SITE}/og.jpg`; // an address that Facebook / WhatsApp / X robots can open
   const customImage = !!a.image;
   let h = template;
 
@@ -165,3 +165,6 @@ for (const a of arts) {
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap(arts));
 fs.writeFileSync(path.join(ROOT, "rss.xml"), rss(arts));
 console.log("Done: articles/, sitemap.xml, rss.xml");
+if (process.env.GITHUB_STEP_SUMMARY) {
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Build result\n\nPublished articles: **${arts.length}**\n\n` + arts.map((a) => `- ${SITE}/articles/${a.id}/`).join("\n") + "\n");
+        }
