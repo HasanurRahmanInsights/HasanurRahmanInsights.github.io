@@ -142,7 +142,7 @@ window.__SCRIPT_BUILD = "20261127";
     $("#heroLatest").innerHTML = a
       ? `<a class="hlatest" href="${href(a)}"><span class="hl-media">`
         + (a.image ? `<img class="hl-img" src="${esc(imgSrc(a.image))}" alt="${esc(a.coverAlt || a.title)}" decoding="async">` : `<span class="hl-ph" aria-hidden="true" style="${phStyle(a.id)}"></span>`)
-        + (a.coverCredit ? `<span class="ctag">${esc(a.coverCredit)}</span>` : "")
+        // the image credit is shown inside the article, not on this card
         + `</span><span class="hl-body"><span class="hl-label">Latest analysis</span><strong>${esc(a.title)}</strong><span class="hl-meta">${esc(a.category)} &middot; ${fmt(a.date)} <i aria-hidden="true">&rarr;</i></span></span></a>`
       : `<div class="hlatest soon"><span class="hl-body"><span class="hl-label">Latest analysis</span><strong>Coming soon</strong><span class="hl-sum">The first in-depth analysis will appear here.</span></span></div>`;
   }
