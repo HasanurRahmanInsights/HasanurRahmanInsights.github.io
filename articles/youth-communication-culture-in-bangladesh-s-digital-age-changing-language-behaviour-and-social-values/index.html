@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="build" content="20261127">
+  <meta name="build" content="20261129">
   <script>
     // Notice (only appears when something is wrong): shows what failed instead of a silent blank page
     window.__notice = function (msg) {
@@ -47,7 +47,7 @@
   <meta name="twitter:title" content="Youth Communication Culture in Bangladesh&#39;s Digital Age: Changing Language, Behaviour and Social Values">
   <meta name="twitter:description" content=".">
   <link rel="preload" as="image" href="/hero.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=20261127">
+  <link rel="stylesheet" href="/style.css?v=20261129">
 </head>
 <body>
   <div id="progress" class="progress" hidden></div>
@@ -137,14 +137,6 @@
     </section>
 
     <main id="main">
-      <section id="start" class="band">
-        <div class="wrap sec">
-          <h2>Start here</h2>
-          <p class="ab-text">New to my work? Begin with these.</p>
-          <div id="startBox" class="grid"></div>
-        </div>
-      </section>
-
       <section id="articles" class="wrap sec">
         <h2>Articles</h2>
         <div id="seriesRow" class="explore"></div>
@@ -162,50 +154,15 @@
         <div id="list" class="grid" aria-live="polite"></div>
       </section>
 
-      <section id="research" class="band">
+      <section id="start" class="band">
         <div class="wrap sec">
-          <h2>Research</h2>
-          <div id="research-reports" class="mgrp">
-            <h3 class="sub">Research Reports</h3>
-            <div id="pubReports" class="publist"></div>
-          </div>
-          <div id="policy-briefs" class="mgrp">
-            <h3 class="sub">Policy Briefs</h3>
-            <div id="pubBriefs" class="publist"></div>
-          </div>
+          <h2>Start here</h2>
+          <p class="ab-text">New to my work? Begin with these.</p>
+          <div id="startBox" class="grid"></div>
         </div>
       </section>
 
-      <section id="media" class="wrap sec">
-        <h2>Media</h2>
-        <div id="video-analysis" class="mgrp">
-          <h3 class="sub">Video Analysis</h3>
-          <div id="videoBox" class="vgrid"></div>
-        </div>
-        <div id="podcasts" class="mgrp">
-          <h3 class="sub">Podcasts</h3>
-          <div id="podBox" class="grid"></div>
-        </div>
-        <div id="maps-infographics" class="mgrp">
-          <h3 class="sub">Maps &amp; Infographics</h3>
-          <div id="resBox" class="grid"></div>
-        </div>
-      </section>
-
-      <section id="glossary" class="wrap sec">
-        <h2>Glossary</h2>
-        <p class="ab-text">Key terms used in strategic, security and political analysis.</p>
-        <dl id="glossBox" class="gloss"></dl>
-      </section>
-
-      <section id="profile" class="band">
-        <div class="wrap sec">
-          <h2>Academic Profile</h2>
-          <div id="profileBox" class="plist"></div>
-        </div>
-      </section>
-
-      <section id="about" class="band about">
+      <section id="about" class="about">
         <div class="wrap sec">
           <h2>About</h2>
           <div class="atabs" role="tablist" aria-label="About sections">
@@ -328,6 +285,52 @@
         </div>
       </section>
 
+      <section id="profile" class="band">
+        <div class="wrap sec">
+          <h2>Academic Profile</h2>
+          <div id="profileBox" class="plist"></div>
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="wrap sec">
+          <h2>Research</h2>
+          <div id="research-reports" class="mgrp">
+            <h3 class="sub">Research Reports</h3>
+            <div id="pubReports" class="publist"></div>
+          </div>
+          <div id="policy-briefs" class="mgrp">
+            <h3 class="sub">Policy Briefs</h3>
+            <div id="pubBriefs" class="publist"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="media" class="band">
+        <div class="wrap sec">
+        <h2>Media</h2>
+        <div id="video-analysis" class="mgrp">
+          <h3 class="sub">Video Analysis</h3>
+          <div id="videoBox" class="vgrid"></div>
+        </div>
+        <div id="podcasts" class="mgrp">
+          <h3 class="sub">Podcasts</h3>
+          <div id="podBox" class="grid"></div>
+        </div>
+        <div id="maps-infographics" class="mgrp">
+          <h3 class="sub">Maps &amp; Infographics</h3>
+          <div id="resBox" class="grid"></div>
+        </div>
+      
+        </div>
+      </section>
+
+      <section id="glossary" class="wrap sec">
+        <h2>Glossary</h2>
+        <p class="ab-text">Key terms used in strategic, security and political analysis.</p>
+        <dl id="glossBox" class="gloss"></dl>
+      </section>
+
       <section id="subscribe" class="band">
         <div class="wrap sec subs">
           <h2>Stay Updated</h2>
@@ -403,12 +406,12 @@
   </footer>
 
   <script>window.__ARTICLE_ID = "youth-communication-culture-in-bangladesh-s-digital-age-changing-language-behaviour-and-social-values";</script>
-  <script src="/articles.js?v=20261127"></script>
-  <script type="module" src="/script.js?v=20261127"></script>
+  <script src="/articles.js?v=20261129"></script>
+  <script type="module" src="/script.js?v=20261129"></script>
   <script>
     // Self-check: tells you if some uploaded files are older than the others
     addEventListener("load", function () {
-      var B = "20261127", old = [];
+      var B = "20261129", old = [];
       if (typeof FILE_VERSION === "undefined" || FILE_VERSION !== B) old.push("articles.js");
       if (getComputedStyle(document.documentElement).getPropertyValue("--build").replace(/["'\s]/g, "") !== B) old.push("style.css");
       if (window.__SCRIPT_BUILD !== B) old.push("script.js");
