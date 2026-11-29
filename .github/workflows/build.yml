@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: build-site
@@ -32,6 +33,7 @@ jobs:
       - name: Generate article pages, sitemap and RSS
         run: node tools/build.mjs
       - name: Save changes
+        id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,4 +44,11 @@ jobs:
             git commit -m "Build article pages [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+      # A commit made by this robot does not always start the website update by itself, so ask for it explicitly.
+      - name: Publish the new files on the website
+        if: steps.save.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Could not request a Pages build now; it normally starts by itself."
