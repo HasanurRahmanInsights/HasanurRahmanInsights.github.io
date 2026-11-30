@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="build" content="20261129">
+  <meta name="build" content="20261130">
   <script>
     // Notice (only appears when something is wrong): shows what failed instead of a silent blank page
     window.__notice = function (msg) {
@@ -49,7 +49,7 @@
   <meta name="twitter:title" content="Tttttttt">
   <meta name="twitter:description" content="My long-term goal is to pursue higher education and a PhD, become a geopolitical, military, or policy analyst, work with international think tanks and research institutions, and establish a…">
   <link rel="preload" as="image" href="/hero.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=20261129">
+  <link rel="stylesheet" href="/style.css?v=20261130">
 </head>
 <body>
   <div id="progress" class="progress" hidden></div>
@@ -139,12 +139,22 @@
     </section>
 
     <main id="main">
-      <section id="articles" class="wrap sec">
+      <section id="start">
+        <div class="wrap sec">
+          <h2>Start here</h2>
+          <p class="ab-text">New to my work? Begin with these.</p>
+          <div id="startBox" class="grid"></div>
+        </div>
+      
+      </section>
+
+      <section id="articles" class="band">
+        <div class="wrap sec">
         <h2>Articles</h2>
         <div id="seriesRow" class="explore"></div>
         <div class="tools" id="tools">
           <label class="sr" for="search">Search articles</label>
-          <input id="search" type="search" placeholder="Search articles by title, topic or keyword">
+          <input id="search" type="search" placeholder="Search articles, topics, keywords">
           <div class="selects">
             <label class="sr" for="fTopic">Topic</label><select id="fTopic"></select>
             <label class="sr" for="fRegion">Region</label><select id="fRegion"></select>
@@ -154,13 +164,7 @@
         </div>
         <p id="note" class="note" hidden></p>
         <div id="list" class="grid" aria-live="polite"></div>
-      </section>
-
-      <section id="start" class="band">
-        <div class="wrap sec">
-          <h2>Start here</h2>
-          <p class="ab-text">New to my work? Begin with these.</p>
-          <div id="startBox" class="grid"></div>
+      
         </div>
       </section>
 
@@ -285,16 +289,10 @@
             </div>
           </div>
         </div>
+      
       </section>
 
-      <section id="profile" class="band">
-        <div class="wrap sec">
-          <h2>Academic Profile</h2>
-          <div id="profileBox" class="plist"></div>
-        </div>
-      </section>
-
-      <section id="research">
+      <section id="research" class="band">
         <div class="wrap sec">
           <h2>Research</h2>
           <div id="research-reports" class="mgrp">
@@ -306,9 +304,10 @@
             <div id="pubBriefs" class="publist"></div>
           </div>
         </div>
+      
       </section>
 
-      <section id="media" class="band">
+      <section id="media">
         <div class="wrap sec">
         <h2>Media</h2>
         <div id="video-analysis" class="mgrp">
@@ -325,20 +324,35 @@
         </div>
       
         </div>
+      
       </section>
 
-      <section id="glossary" class="wrap sec">
+      <section id="glossary" class="band">
+        <div class="wrap sec">
         <h2>Glossary</h2>
         <p class="ab-text">Key terms used in strategic, security and political analysis.</p>
         <dl id="glossBox" class="gloss"></dl>
+      
+        </div>
+      </section>
+
+      <section id="profile">
+        <div class="wrap sec">
+          <h2>Academic Profile</h2>
+          <div id="profileBox" class="plist"></div>
+        </div>
+      
       </section>
 
       <section id="subscribe" class="band">
+        <div class="wrap sec">
         <div class="wrap sec subs">
           <h2>Stay Updated</h2>
           <p>Receive new analysis and research updates by email.</p>
           <a id="subLink" class="abtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Subscribe</a>
           <p id="subSoon" class="soonline">The newsletter is launching soon.</p>
+        </div>
+      
         </div>
       </section>
     </main>
@@ -375,7 +389,7 @@
     <p class="rlabel">Series</p>
     <h1 id="sTitle"></h1>
     <p class="standfirst" id="sCount"></p>
-    <ol id="sList" class="slist"></ol>
+    <div id="sList" class="grid"></div>
   </section>
 
   <footer id="contact">
@@ -408,12 +422,12 @@
   </footer>
 
   <script>window.__ARTICLE_ID = "tttttttt";</script>
-  <script src="/articles.js?v=20261129"></script>
-  <script type="module" src="/script.js?v=20261129"></script>
+  <script src="/articles.js?v=20261130"></script>
+  <script type="module" src="/script.js?v=20261130"></script>
   <script>
     // Self-check: tells you if some uploaded files are older than the others
     addEventListener("load", function () {
-      var B = "20261129", old = [];
+      var B = "20261130", old = [];
       if (typeof FILE_VERSION === "undefined" || FILE_VERSION !== B) old.push("articles.js");
       if (getComputedStyle(document.documentElement).getPropertyValue("--build").replace(/["'\s]/g, "") !== B) old.push("style.css");
       if (window.__SCRIPT_BUILD !== B) old.push("script.js");
