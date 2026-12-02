@@ -66,16 +66,25 @@ async function fetchArticles() {
     const f = Object.fromEntries(Object.entries(r.document.fields || {}).map(([k, v]) => [k, val(v)]));
     const when = f.publishedAt || f.createdAt || new Date();
     return {
-      id: r.document.name.split("/").pop(), title: f.title || "Untitled", subtitle: f.subtitle || "", summary: f.excerpt || "",
+      id: r.document.name.split("/").pop(), alias: String(f.alias || "").trim().toLowerCase(), title: f.title || "Untitled", subtitle: f.subtitle || "", summary: f.excerpt || "",
       content: f.content || "", image: f.coverImage || "", coverAlt: f.coverAlt || "", category: norm("topic", f.category || ""),
       region: norm("region", f.region || ""), tags: f.tags || [], date: when, updated: f.updatedAt || when
     };
   }).sort((a, b) => b.date - a.date);
 }
 
+// the web address of an article: its short share link when it has one (and it is valid and unique), otherwise its id
+function assignFolders(arts) {
+  const taken = new Set(arts.map((a) => a.id)), used = new Set();
+  for (const a of arts) {
+    const ok = a.alias && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.alias) && a.alias !== a.id && !taken.has(a.alias) && !used.has(a.alias);
+    a.dir = ok ? a.alias : a.id; if (ok) used.add(a.alias);
+  }
+}
+
 // ---------- turn index.html into a standalone article page ----------
 function articlePage(a) {
-  const url = `${SITE}/articles/${encodeURIComponent(a.id)}/`;
+  const url = `${SITE}/articles/${encodeURIComponent(a.dir)}/`;
   const title = `${a.title} | ${NAME}`;
   const desc = clip(a.summary || a.subtitle || a.title, 200);
   const image = a.image ? abs(shareImg(a.image)) : `${SITE}/og.jpg`; // an address that Facebook / WhatsApp / X robots can open
@@ -129,7 +138,7 @@ function articlePage(a) {
 const sitemap = (arts) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc></url>
-${arts.map((a) => `  <url><loc>${SITE}/articles/${encodeURIComponent(a.id)}/</loc><lastmod>${a.updated.toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}
+${arts.map((a) => `  <url><loc>${SITE}/articles/${encodeURIComponent(a.dir)}/</loc><lastmod>${a.updated.toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 
@@ -143,8 +152,8 @@ const rss = (arts) => `<?xml version="1.0" encoding="UTF-8"?>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>
 ${arts.slice(0, 30).map((a) => `    <item>
       <title>${esc(a.title)}</title>
-      <link>${SITE}/articles/${encodeURIComponent(a.id)}/</link>
-      <guid isPermaLink="true">${SITE}/articles/${encodeURIComponent(a.id)}/</guid>
+      <link>${SITE}/articles/${encodeURIComponent(a.dir)}/</link>
+      <guid isPermaLink="true">${SITE}/articles/${encodeURIComponent(a.dir)}/</guid>
       <pubDate>${a.date.toUTCString()}</pubDate>
       <description>${esc(clip(a.summary || a.subtitle, 300))}</description>${a.category ? `\n      <category>${esc(a.category)}</category>` : ""}
     </item>`).join("\n")}
@@ -154,17 +163,23 @@ ${arts.slice(0, 30).map((a) => `    <item>
 
 // ---------- run ----------
 const arts = (await fetchArticles()).filter((a) => /^[A-Za-z0-9._-]+$/.test(a.id)); // other ids still work through the normal #article-... link
+assignFolders(arts);
 console.log(`Published articles: ${arts.length}`);
 
 const outDir = path.join(ROOT, "articles");
 fs.rmSync(outDir, { recursive: true, force: true }); // only after a successful fetch, so a failed run never wipes the site
 for (const a of arts) {
-  fs.mkdirSync(path.join(outDir, a.id), { recursive: true });
-  fs.writeFileSync(path.join(outDir, a.id, "index.html"), articlePage(a));
+  fs.mkdirSync(path.join(outDir, a.dir), { recursive: true });
+  fs.writeFileSync(path.join(outDir, a.dir, "index.html"), articlePage(a));
+  if (a.dir !== a.id) { // the long automatic address keeps working: it forwards to the short one
+    fs.mkdirSync(path.join(outDir, a.id), { recursive: true });
+    const to = `${SITE}/articles/${encodeURIComponent(a.dir)}/`;
+    fs.writeFileSync(path.join(outDir, a.id, "index.html"), `<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8"><title>${esc(a.title)}</title><meta name="robots" content="noindex"><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>location.replace(${JSON.stringify(to)});</script></head><body><p><a href="${esc(to)}">${esc(a.title)}</a></p></body></html>\n`);
+  }
 }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap(arts));
 fs.writeFileSync(path.join(ROOT, "rss.xml"), rss(arts));
 console.log("Done: articles/, sitemap.xml, rss.xml");
 if (process.env.GITHUB_STEP_SUMMARY) {
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Build result\n\nPublished articles: **${arts.length}**\n\n` + arts.map((a) => `- ${SITE}/articles/${a.id}/`).join("\n") + "\n");
-        }
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Build result\n\nPublished articles: **${arts.length}**\n\n` + arts.map((a) => `- ${SITE}/articles/${a.dir}/`).join("\n") + "\n");
+}
