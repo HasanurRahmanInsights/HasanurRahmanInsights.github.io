@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="build" content="20261130">
+  <meta name="build" content="20261201">
   <script>
     // Notice (only appears when something is wrong): shows what failed instead of a silent blank page
     window.__notice = function (msg) {
@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://hasanurrahmaninsights.github.io/Image/Impact%20of%20Bd%20for%20Social%20media%20politics.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&display=swap">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Social Media in Bangladesh's Changing Political Landscape: Political Polarization, Public Opinion and the…","description":"Sss","image":["https://hasanurrahmaninsights.github.io/Image/Impact%20of%20Bd%20for%20Social%20media%20politics.jpg"],"datePublished":"2026-11-25T18:00:00.000Z","dateModified":"2026-11-30T18:00:47.405Z","mainEntityOfPage":"https://hasanurrahmaninsights.github.io/articles/social-media-in-bangladesh-s-changing-political-landscape-political-polarization-public-opinion-and-the-future-of-democracy/","author":{"@type":"Person","name":"Hasanur Rahman","url":"https://hasanurrahmaninsights.github.io/"},"publisher":{"@type":"Person","name":"Hasanur Rahman","url":"https://hasanurrahmaninsights.github.io/"},"articleSection":"Politics & Governance"}</script>
   <meta property="og:site_name" content="Hasanur Rahman">
   <meta property="og:locale" content="en_GB">
@@ -47,7 +47,7 @@
   <meta name="twitter:title" content="Social Media in Bangladesh&#39;s Changing Political Landscape: Political Polarization, Public Opinion and the Future of Democracy">
   <meta name="twitter:description" content="Sss">
   <link rel="preload" as="image" href="/hero.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="/style.css?v=20261130">
+  <link rel="stylesheet" href="/style.css?v=20261201">
 </head>
 <body>
   <div id="progress" class="progress" hidden></div>
@@ -113,7 +113,7 @@
             <button type="button" aria-expanded="false" aria-haspopup="true">About</button>
             <div class="dd">
               <a href="#about-platform">About the Platform<small>Purpose and approach</small></a>
-              <a href="#about-founder">About the Founder<small>Background and interests</small></a>
+              <a href="#about-author">About the Author<small>Background and interests</small></a>
               <a href="#standards">Editorial Standards<small>How the work is kept reliable</small></a>
             </div>
           </li>
@@ -175,7 +175,7 @@
             <button type="button" role="tab" id="tab-areas" aria-controls="areas" aria-selected="false" tabindex="-1" data-tab="areas">Issues</button>
             <button type="button" role="tab" id="tab-approach" aria-controls="approach" aria-selected="false" tabindex="-1" data-tab="approach">Approach</button>
             <button type="button" role="tab" id="tab-standards" aria-controls="standards" aria-selected="false" tabindex="-1" data-tab="standards">Standards</button>
-            <button type="button" role="tab" id="tab-founder" aria-controls="founder" aria-selected="false" tabindex="-1" data-tab="founder">Founder</button>
+            <button type="button" role="tab" id="tab-founder" aria-controls="founder" aria-selected="false" tabindex="-1" data-tab="founder">Author</button>
             <button type="button" role="tab" id="tab-vision" aria-controls="vision" aria-selected="false" tabindex="-1" data-tab="vision">Vision</button>
           </div>
 
@@ -268,6 +268,10 @@
                   <p>My interests extend to Bangladesh&rsquo;s politics, political history, foreign policy and governance, and the country&rsquo;s position within regional and international geopolitical dynamics.</p>
                   <p>Through this site I am developing my analytical, research and academic writing skills, and building a space to explore and discuss important global and political issues.</p>
                   <p>My long-term aim is to pursue higher education and doctoral research, contribute to international affairs research, and work in policy analysis and strategic studies.</p>
+                  <div id="profile" hidden>
+                    <h4 class="ptitle sm">Academic profile</h4>
+                    <div id="profileBox"></div>
+                  </div>
                   <div class="shortbio">
                     <p class="meta">Short bio (for events and publications)</p>
                     <p id="shortBio">Hasanur Rahman is a Mathematics Honours student writing on geopolitics, international relations and strategic studies, with a focus on Bangladesh and South Asia.</p>
@@ -334,15 +338,7 @@
         </div>
       </section>
 
-      <section id="profile">
-        <div class="wrap sec">
-          <h2>Academic Profile</h2>
-          <div id="profileBox" class="plist"></div>
-        </div>
-      
-      </section>
-
-      <section id="subscribe" class="band">
+      <section id="subscribe">
         <div class="wrap sec">
         <div class="wrap sec subs">
           <h2>Stay Updated</h2>
@@ -351,6 +347,24 @@
           <p id="subSoon" class="soonline">The newsletter is launching soon.</p>
         </div>
       
+        </div>
+      </section>
+
+      <section id="contact" class="band">
+        <div class="wrap sec">
+          <h2>Contact</h2>
+          <div class="contactcard">
+            <div class="cc-text">
+              <p class="cc-lead">Questions, corrections or ideas for collaboration?</p>
+              <p>For research collaboration, media enquiries or feedback on an analysis, write to me by email or find me on social media.</p>
+            </div>
+            <div class="cc-act">
+              <a id="mailBtn" class="btn" href="#" hidden></a>
+              <p id="mailAddr" class="cc-addr" hidden></p>
+              <ul id="socialBox" class="soc"></ul>
+              <p id="ccSoon" class="cc-addr" hidden>Contact details will be added soon.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -390,12 +404,12 @@
     <div id="sList" class="grid"></div>
   </section>
 
-  <footer id="contact">
+  <footer>
     <div class="wrap fgrid">
       <div class="fbrand">
         <img src="/logo.png" alt="" width="150" height="111">
         <p class="fname">Hasanur Rahman</p>
-        <p class="ftag">Understanding Global Politics, Power and Strategy.</p>
+        <p class="ftag">Independent analysis of Bangladesh, South Asia and global affairs.</p>
       </div>
       <nav class="fcol" aria-label="Footer navigation">
         <h3>Explore</h3>
@@ -408,10 +422,6 @@
           <li><a href="#about">About</a></li>
         </ul>
       </nav>
-      <div class="fcol">
-        <h3>Connect</h3>
-        <ul id="socialBox" class="soc"></ul>
-      </div>
     </div>
     <div class="wrap fbottom">
       <p>&copy; <span id="year">2026</span> Hasanur Rahman. All rights reserved.</p>
@@ -420,12 +430,12 @@
   </footer>
 
   <script>window.__ARTICLE_ID = "social-media-in-bangladesh-s-changing-political-landscape-political-polarization-public-opinion-and-the-future-of-democracy";</script>
-  <script src="/articles.js?v=20261130"></script>
-  <script type="module" src="/script.js?v=20261130"></script>
+  <script src="/articles.js?v=20261201"></script>
+  <script type="module" src="/script.js?v=20261201"></script>
   <script>
     // Self-check: tells you if some uploaded files are older than the others
     addEventListener("load", function () {
-      var B = "20261130", old = [];
+      var B = "20261201", old = [];
       if (typeof FILE_VERSION === "undefined" || FILE_VERSION !== B) old.push("articles.js");
       if (getComputedStyle(document.documentElement).getPropertyValue("--build").replace(/["'\s]/g, "") !== B) old.push("style.css");
       if (window.__SCRIPT_BUILD !== B) old.push("script.js");
